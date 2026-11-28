@@ -1579,3 +1579,27 @@ dialog::backdrop {
     font-size: 15px;
   }
 }
+
+.delivery-fee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.order-grand-total {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.cart-footer > .cart-total:first-child strong {
+  font-size: 18px;
+  color: var(--muted);
+}
+.mobile-cart > span small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 500;
+}

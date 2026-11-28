@@ -13,7 +13,7 @@ import { Brand } from "./Header";
 import ProductCard, { ProductImage } from "./ProductCard";
 import { products, categories, categoryInfo } from "../data/products";
 import { business } from "../config";
-import { whatsappUrl } from "../utils/order";
+import { whatsappUrl, currency } from "../utils/order";
 export function Hero({ onOrder }) {
   const hero = products.find((p) => p.slug === "tapioca-charque-mussarela");
   return (
@@ -45,7 +45,9 @@ export function Hero({ onOrder }) {
             <Clock size={22} />
             <span>
               Feita na hora, pra você!
-              <small>Da escolha ao pedido, sem complicação.</small>
+              <small>
+                Entrega em toda Garanhuns por {currency(business.deliveryFee)}.
+              </small>
             </span>
           </div>
         </div>
@@ -265,7 +267,8 @@ export function Contact() {
           </div>
         </div>
         <p className="fine">
-          Consulte a área atendida e a taxa de entrega com o atendimento.
+          Entrega com taxa fixa de {currency(business.deliveryFee)} para toda
+          Garanhuns.
         </p>
       </div>
       <div className="contact-links">

@@ -1,3 +1,5 @@
+import { business } from "../config.js";
+
 export const CATEGORY_ORDER = [
   "Tapiocas tradicionais",
   "Tapiocas especiais",
@@ -81,6 +83,12 @@ export function orderLines(cart, products) {
 }
 export const subtotal = (lines) =>
   lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
+export function orderTotals(lines, method = "delivery") {
+  const productsTotal = subtotal(lines);
+  const deliveryFee =
+    lines.length && method === "delivery" ? business.deliveryFee : 0;
+  return { productsTotal, deliveryFee, total: productsTotal + deliveryFee };
+}
 export function groupLines(lines) {
   const ordered = [
     ...CATEGORY_ORDER,
@@ -120,6 +128,7 @@ export function buildMessage(
   { name = "", method = "delivery", address = undefined, notes = "" } = {},
   lines = [],
 ) {
+  const totals = orderTotals(lines, method);
   const blocks = [
     "Olá! Gostaria de fazer um pedido na Estação da Tapioca.",
     [
@@ -147,8 +156,9 @@ export function buildMessage(
     ),
     `*TOTAL DOS PRODUTOS: ${currency(subtotal(lines))}*`,
     method === "delivery"
-      ? "Taxa de entrega a confirmar pelo atendimento."
+      ? `Taxa de entrega fixa — toda Garanhuns: ${currency(totals.deliveryFee)}`
       : null,
+    `*TOTAL DO PEDIDO: ${currency(totals.total)}*`,
   ];
   const deliveryAddress = method === "delivery" ? addressLines(address) : [];
   if (deliveryAddress.length)

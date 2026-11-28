@@ -8,7 +8,7 @@ test("nome comercial oficial, contatos centralizados e marca original configurad
   assert.equal(business.whatsapp, "5587988619978");
   assert.equal(business.whatsappSecondary, "5587981810168");
   assert.equal(business.whatsappConfirmed, false);
-  assert.equal(business.deliveryFee, null);
+  assert.equal(business.deliveryFee, 750);
   for (const key of [
     "logo",
     "logoHero",

@@ -4,6 +4,7 @@ import {
   normalizeCart,
   orderLines,
   subtotal,
+  orderTotals,
   groupLines,
   buildMessage,
   whatsappUrl,
@@ -26,6 +27,33 @@ const item = (name, quantity = 1, custom = {}) => ({
 });
 const linesFor = (items) =>
   orderLines({ version: CART_VERSION, items }, products);
+
+test("entrega fixa de R$7,50 é cobrada uma única vez; retirada e carrinho vazio não pagam frete", () => {
+  const lines = linesFor([item("Tapioca na manteiga", 2), item("Café", 2)]);
+  assert.deepEqual(orderTotals(lines), {
+    productsTotal: 1500,
+    deliveryFee: 750,
+    total: 2250,
+  });
+  assert.equal(orderTotals(linesFor([item("Café", 99)])).deliveryFee, 750);
+  assert.deepEqual(orderTotals(lines, "pickup"), {
+    productsTotal: 1500,
+    deliveryFee: 0,
+    total: 1500,
+  });
+  assert.deepEqual(orderTotals([]), {
+    productsTotal: 0,
+    deliveryFee: 0,
+    total: 0,
+  });
+  const message = buildMessage({ method: "delivery" }, lines).replace(
+    /\u00a0/g,
+    " ",
+  );
+  assert.ok(message.includes("TOTAL DOS PRODUTOS: R$ 15,00"));
+  assert.ok(message.includes("TOTAL DO PEDIDO: R$ 22,50"));
+  assert.equal((message.match(/7,50/g) || []).length, 1);
+});
 test("catálogo oficial tem IDs exclusivos, cinco categorias e os 27 preços indicados", () => {
   assert.equal(products.length, 27);
   assert.equal(new Set(products.map((p) => p.id)).size, 27);
@@ -187,7 +215,7 @@ test("mensagem oficial preserva categoria, preço unitário, personalização, e
   assert.match(message, /Sem tempero/);
   assert.match(message, /Sem tomate & quente/);
   assert.match(message, /23,00/);
-  assert.match(message, /Taxa de entrega a confirmar/);
+  assert.match(message, /Taxa de entrega fixa.*7,50/);
   assert.match(message, /Rua: Rua São João/);
   assert.match(message, /Número: 10/);
   assert.match(message, /Bairro: Centro/);

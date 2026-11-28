@@ -23,7 +23,7 @@ export const business = {
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent("Travessa Maria Ramos, Garanhuns, Brasil 55292-700"),
   pickupConfirmed: false,
-  deliveryFee: null,
+  deliveryFee: 750, // Centavos: taxa fixa para toda Garanhuns.
   logo: `${baseUrl}brand/logo-header.webp`,
   logoHero: `${baseUrl}brand/logo.webp`,
   logoFooter: `${baseUrl}brand/logo-footer.webp`,

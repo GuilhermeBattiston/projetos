@@ -1,5 +1,11 @@
 # Validação — Estação da Tapioca
 
+## Taxa fixa de entrega — 28/11/2026
+
+Taxa de R$ 7,50, informada pelo usuário para toda Garanhuns, centralizada em centavos e cobrada uma única vez por pedido de delivery. Subtotal dos produtos, entrega e total geral separados no carrinho e no WhatsApp; a barra mobile inclui a entrega no valor exibido. Carrinho vazio e retirada não recebem a taxa.
+
+Exemplo: produtos R$ 63,00 + entrega R$ 7,50 = total R$ 70,50. Lint, typecheck, build e 20 testes unitários aprovados, incluindo frete único com múltiplas unidades e conferência da mensagem. Playwright aprovado nas seis larguras de 320 a 1440 px, validando R$ 63,00 + R$ 7,50 = R$ 70,50 e a atualização para R$ 75,50 ao aumentar os produtos para R$ 68,00; zero erros de console.
+
 ## Atualização de apresentação — 25/11/2026
 
 - Endereço adicionado à seção de contato e ao rodapé: Travessa Maria Ramos, Garanhuns, Brasil — CEP 55292-700. Link de busca no Google Maps.

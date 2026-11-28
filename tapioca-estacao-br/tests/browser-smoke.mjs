@@ -94,6 +94,8 @@ try {
   await add("Coca-Cola lata — 350 ml", 2);
   await open();
   await money("R$ 63,00");
+  await expect(page.getByTestId("delivery-fee")).toHaveText("R$ 7,50");
+  await expect(page.getByTestId("order-total")).toHaveText("R$ 70,50");
   assert.deepEqual(await page.locator(".cart-group h3").allTextContents(), [
     "Tapiocas tradicionais",
     "Tapiocas especiais",
@@ -106,6 +108,7 @@ try {
     .getByRole("button", { name: "Aumentar Tapioca na manteiga", exact: true })
     .click();
   await money("R$ 68,00");
+  await expect(page.getByTestId("order-total")).toHaveText("R$ 75,50");
   await page
     .getByRole("button", { name: "Diminuir Tapioca na manteiga", exact: true })
     .click();
@@ -153,7 +156,8 @@ try {
     "Bem quente",
     "Rua de Teste",
     "Centro",
-    "Taxa de entrega a confirmar pelo atendimento.",
+    "Taxa de entrega fixa — toda Garanhuns: R$ 7,50",
+    "TOTAL DO PEDIDO: R$ 70,50",
     "Teste de revisão & acentuação",
   ])
     assert.ok(message.replace(/[\u00a0\u202f]/g, " ").includes(text), text);

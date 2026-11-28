@@ -34,7 +34,9 @@ Subtotal: R$ 12,00
 
 *TOTAL DOS PRODUTOS: R$ 63,00*
 
-Taxa de entrega a confirmar pelo atendimento.
+Taxa de entrega fixa — toda Garanhuns: R$ 7,50
+
+*TOTAL DO PEDIDO: R$ 70,50*
 
 *ENDEREÇO*
 Rua: Rua de Teste

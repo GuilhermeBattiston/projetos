@@ -12,7 +12,7 @@ import Cart from "./components/Cart";
 import ProductDetails from "./components/ProductDetails";
 import { useCart } from "./hooks/useCart";
 import { products } from "./data/products";
-import { orderLines, subtotal, currency } from "./utils/order";
+import { orderLines, orderTotals, currency } from "./utils/order";
 export default function App() {
   const [open, setOpen] = useState(false),
     [selected, setSelected] = useState(null),
@@ -51,12 +51,16 @@ export default function App() {
           <ShoppingBag size={19} />
           <span>
             Meu pedido · {count} {count === 1 ? "item" : "itens"}
+            <small>
+              Com entrega de {currency(orderTotals(lines).deliveryFee)}
+            </small>
           </span>
-          <strong>{currency(subtotal(lines))}</strong>
+          <strong>{currency(orderTotals(lines).total)}</strong>
         </button>
       )}
       <span className="sr-only" aria-live="polite">
-        {count} itens no pedido. Total {currency(subtotal(lines))}.
+        {count} itens no pedido. Total com entrega{" "}
+        {currency(orderTotals(lines).total)}.
       </span>
       {notice && (
         <div className="notice" role="status">

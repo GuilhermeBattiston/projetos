@@ -12,7 +12,7 @@ import { business } from "../config";
 import { categoryInfo } from "../data/products";
 import {
   currency,
-  subtotal,
+  orderTotals,
   groupLines,
   buildMessage,
   whatsappUrl,
@@ -111,7 +111,7 @@ export default function Cart({
     [details, setDetails] = useState(emptyDetails),
     [copied, setCopied] = useState(""),
     [confirmClear, setConfirmClear] = useState(false);
-  const total = subtotal(lines),
+  const totals = orderTotals(lines, details.method),
     message = buildMessage(details, lines),
     url = whatsappUrl(business.whatsapp, message);
   const personal = (key, value) => {
@@ -276,7 +276,8 @@ export default function Cart({
                         }
                       </div>
                       <p className="fine">
-                        Taxa de entrega a confirmar pelo atendimento.
+                        Taxa fixa de {currency(business.deliveryFee)} para toda
+                        Garanhuns.
                       </p>
                     </>
                   )}
@@ -333,11 +334,27 @@ export default function Cart({
             <div className="cart-footer">
               <div className="cart-total">
                 <span>Total dos produtos</span>
-                <strong data-testid="subtotal">{currency(total)}</strong>
+                <strong data-testid="subtotal">
+                  {currency(totals.productsTotal)}
+                </strong>
+              </div>
+              {details.method === "delivery" && (
+                <div className="delivery-fee-row">
+                  <span>Entrega · toda Garanhuns</span>
+                  <strong data-testid="delivery-fee">
+                    {currency(totals.deliveryFee)}
+                  </strong>
+                </div>
+              )}
+              <div className="cart-total order-grand-total">
+                <span>Total do pedido</span>
+                <strong data-testid="order-total">
+                  {currency(totals.total)}
+                </strong>
               </div>
               <p className="fine">
                 {details.method === "delivery"
-                  ? "Taxa de entrega a confirmar pelo atendimento."
+                  ? "Taxa de entrega fixa para toda a cidade."
                   : "Retirada a combinar com o atendimento."}
               </p>
               <div className="cart-footer-actions">
