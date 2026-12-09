@@ -13,7 +13,7 @@ npm --prefix loukos-por-pizza run dev
 
 Para conferir a versão estática, rode `npm --prefix loukos-por-pizza run build` e então `npm --prefix loukos-por-pizza run preview`.
 
-A entrada em `webforge/prototypes.json` usa `draft: true`. O mecanismo de build do portal inclui rascunhos somente com `WEBFORGE_INCLUDE_DRAFTS=true`. Essa opção é para preparação local nesta entrega. O build integrado pressupõe dependências instaladas nos demais projetos selecionados. A associação de uma conta à empresa continua sob administração do portal existente. O acesso visual do GitHub Pages não protege arquivos. Para isolamento efetivo, use o portal de servidor existente com a configuração apropriada.
+O registro em `webforge/prototypes.json` inclui o protótipo no build do portal. A entrada em `webforge/pages/access.json` é exclusiva do GitHub Pages e segue o mecanismo existente de acesso visual. Uma conta no portal de servidor continua sob administração local e é independente desse arquivo. O acesso visual do GitHub Pages não protege arquivos. Para isolamento efetivo, use o portal de servidor existente com a configuração apropriada.
 
 ## Pesquisa e dados
 

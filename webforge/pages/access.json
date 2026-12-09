@@ -43,5 +43,10 @@
     "username": "armazem",
     "project": "armazem-dois-irmaos",
     "passwordHash": "49f9f6ec2dd318e87582d7ff9958b642ce3a99893d63eafd6310d381f7c5fb2b"
+  },
+  {
+    "username": "loukosporpizza",
+    "project": "loukos-por-pizza",
+    "passwordHash": "1f6daf9a08a3a14b3c25c8c1b14c082891ff757007ef375fdd5775bafdb84268"
   }
 ]

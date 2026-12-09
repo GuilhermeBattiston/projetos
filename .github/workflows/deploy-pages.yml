@@ -28,6 +28,7 @@ jobs:
             unitudo-planejados/package-lock.json
             movelaria-curitiba/package-lock.json
             armazem-dois-irmaos/package-lock.json
+            loukos-por-pizza/package-lock.json
       - run: npm --prefix webforge ci --no-audit --no-fund
       - run: npm --prefix tapioca-estacao-br ci --no-audit --no-fund
       - run: npm --prefix lima-climatizacao ci --no-audit --no-fund
@@ -38,6 +39,7 @@ jobs:
       - run: npm --prefix unitudo-planejados ci --no-audit --no-fund
       - run: npm --prefix movelaria-curitiba ci --no-audit --no-fund
       - run: npm --prefix armazem-dois-irmaos ci --no-audit --no-fund
+      - run: npm --prefix loukos-por-pizza ci --no-audit --no-fund
       - name: Validate and build presentations
         run: |
           npm --prefix webforge run lint
@@ -61,6 +63,8 @@ jobs:
           npm --prefix movelaria-curitiba test
           npm --prefix armazem-dois-irmaos run lint
           npm --prefix armazem-dois-irmaos test
+          npm --prefix loukos-por-pizza run lint
+          npm --prefix loukos-por-pizza test
           npm --prefix webforge run build:pages
       - uses: actions/upload-pages-artifact@v3
         with:
