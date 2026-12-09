@@ -34,5 +34,10 @@
   {
     "slug": "armazem-dois-irmaos",
     "source": "armazem-dois-irmaos"
+  },
+  {
+    "slug": "loukos-por-pizza",
+    "source": "loukos-por-pizza",
+    "draft": true
   }
 ]
