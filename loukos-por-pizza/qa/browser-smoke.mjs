@@ -238,7 +238,8 @@ async function orderAudit() {
     }
     assert.doesNotMatch(preview, /Complemento:|Ponto de referência:/i);
     await dialog.getByRole('button', { name: 'Copiar mensagem' }).click();
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), preview);
+    // Windows clipboard uses CRLF; compare the same message with normalized line endings.
+    assert.equal((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n'), preview.replace(/\r\n/g, '\n'));
     await id('checkout-submit').click();
     const opened = await page.evaluate(() => window.attemptedOrderURLs);
     assert.equal(opened.length, 1);
