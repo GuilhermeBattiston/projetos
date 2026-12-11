@@ -1,0 +1,8 @@
+name: Loukos isolated payment review
+paths:
+  - loukos-por-pizza/src
+  - loukos-por-pizza/server
+paths-ignore:
+  - "**/node_modules/**"
+  - "**/dist/**"
+  - "**/data/**"

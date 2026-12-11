@@ -1,5 +1,15 @@
 # Loukos por Pizza · Plano Essencial WEBFORGE
 
+## Ampliação de pagamentos — 10/12/2026
+
+Implementação isolada na branch `feat/loukos-secure-payments`, sem merge, deploy ou cobranças reais. O site original e os demais protótipos foram preservados. O catálogo ainda é demonstrativo: esta ampliação não autoriza sua utilização para cobranças comerciais.
+
+O backend em `server/` recalcula o pedido, grava snapshots e estados em SQLite privado, usa o SDK oficial Mercado Pago, valida notificações e mantém a operação desativada por padrão. A interface de Pix/cartão usa os componentes oficiais, carregados somente no serviço de homologação configurado. No GitHub Pages, permanece a alternativa de WhatsApp sem chamadas à API financeira.
+
+Guia de configuração, custos separados, manutenção e limites: [operação](docs/PAYMENT-OPERATIONS.md). Modelo STRIDE e fronteiras de confiança: [ameaças](docs/PAYMENT-THREATS.md). Achados e retestes da revisão separada: [revisão de código](docs/PAYMENT-REVIEW.md). Comandos e bloqueios finais: [relatório da implementação](docs/PAYMENT-REPORT.md).
+
+**Testes locais com gateway simulado não comprovam funcionamento no sandbox real.** Nenhuma credencial privada deve ser enviada pelo chat. A homologação externa exige credenciais oficiais do ambiente Teste configuradas de forma segura, endpoint HTTPS autorizado e testes efetivos dos componentes, 3DS, antifraude, notificações e estornos. Não há modo de pagamento real nesta implementação.
+
 Protótipo estático de cardápio e pedidos para apresentação comercial. O catálogo e a configuração de contato estão em `src/domain.ts`. O modal de seleção, o carrinho e a revisão do pedido usam React e TypeScript. O Vite gera arquivos estáticos.
 
 ## Executar

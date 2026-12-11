@@ -1,0 +1,98 @@
+name: Loukos payment security checks
+on:
+  pull_request:
+    paths:
+      [
+        "loukos-por-pizza/**",
+        ".github/workflows/loukos-payments.yml",
+        ".github/codeql/loukos.yml",
+      ]
+  push:
+    branches: ["feat/loukos-secure-payments"]
+    paths: ["loukos-por-pizza/**", ".github/workflows/loukos-payments.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24"
+      - run: npm ci --no-audit --no-fund
+        working-directory: loukos-por-pizza
+      - run: npm ci --no-audit --no-fund
+        working-directory: loukos-por-pizza/server
+      - run: npm run lint && npm run typecheck && npm test && npm run build
+        working-directory: loukos-por-pizza
+      - run: npm test
+        working-directory: loukos-por-pizza/server
+      - run: npm run typecheck
+        working-directory: loukos-por-pizza/server
+      - run: npx --no-install eslint server/src --config qa/server-eslint.config.mjs
+        working-directory: loukos-por-pizza
+      - run: node qa/security-check.mjs
+        working-directory: loukos-por-pizza
+      - run: npm audit --audit-level=high
+        working-directory: loukos-por-pizza
+      - run: npm audit --audit-level=high
+        working-directory: loukos-por-pizza/server
+      - run: npx --no-install playwright-core install --with-deps chromium
+        working-directory: loukos-por-pizza
+      - name: Default presentation regression without financial API
+        working-directory: loukos-por-pizza
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROMIUM_PATH="$(node -e "process.stdout.write(require('playwright-core').chromium.executablePath())")"
+          npm run preview -- --host 127.0.0.1 --port 5183 --strictPort >"$RUNNER_TEMP/loukos-default.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do if curl -fsS http://127.0.0.1:5183/ >/dev/null; then break; fi; sleep 1; done
+          BASE_URL=http://127.0.0.1:5183/ npm run test:e2e
+          BASE_URL=http://127.0.0.1:5183/ PAYMENTS_UI_MODE=off npm run test:payments-ui
+      - name: Build isolated test UI
+        working-directory: loukos-por-pizza
+        run: npm run build
+        env:
+          VITE_PAYMENTS_SERVICE: isolated
+      - name: Local browser API database and signed webhook flow
+        working-directory: loukos-por-pizza
+        shell: bash
+        run: |
+          export CHROMIUM_PATH="$(node -e "process.stdout.write(require('playwright-core').chromium.executablePath())")"
+          node --experimental-strip-types qa/payment-service-e2e.mjs
+      - name: Isolated UI contract tests with simulated gateway
+        working-directory: loukos-por-pizza
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROMIUM_PATH="$(node -e "process.stdout.write(require('playwright-core').chromium.executablePath())")"
+          npm run preview -- --host 127.0.0.1 --port 5184 --strictPort >"$RUNNER_TEMP/loukos-isolated.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do if curl -fsS http://127.0.0.1:5184/ >/dev/null; then break; fi; sleep 1; done
+          BASE_URL=http://127.0.0.1:5184/ PAYMENTS_UI_MODE=isolated npm run test:payments-ui
+  codeql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@89716f1c7b395d312f59b6b513cd0a36c87abca5 # v4
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+          config-file: .github/codeql/loukos.yml
+      - uses: github/codeql-action/analyze@89716f1c7b395d312f59b6b513cd0a36c87abca5 # v4
+        with:
+          category: loukos-payments
