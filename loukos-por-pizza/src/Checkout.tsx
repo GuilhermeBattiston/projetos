@@ -133,8 +133,8 @@ export default function Checkout({ items, onBack }: CheckoutProps) {
         onSubmit={openWhatsApp}
         aria-label="Dados e revisão do pedido"
       >
-        <fieldset className="checkout-customer-fields" disabled={paymentLocked}>
-          <legend className="sr-only">Dados para entrega</legend>
+        <fieldset className="checkout-customer-fields" disabled={paymentLocked} hidden={paymentLocked}>
+          <legend className="checkout-legend">Dados de entrega</legend>
           <div className="checkout-grid">
             {fields.map(({ key, label, autocomplete, limit, required }) => (
               <label className="field" key={key}>
@@ -170,9 +170,9 @@ export default function Checkout({ items, onBack }: CheckoutProps) {
         </fieldset>
       </form>
       {paymentLocked && (
-        <p className="quiet">
-          Dados vinculados ao pedido de teste em acompanhamento. Consulte sua
-          situação antes de iniciar outro pagamento.
+        <p className="checkout-locked">
+          Os dados de entrega já estão vinculados a este pedido. Você pode
+          consultar o status do pagamento abaixo.
         </p>
       )}
       <OnlinePayment
@@ -182,17 +182,8 @@ export default function Checkout({ items, onBack }: CheckoutProps) {
         onLock={setPaymentLocked}
       />
 
-      <p className="quiet">
-        Condições de entrega a confirmar pelo atendimento. Pagamento a combinar
-        pelo WhatsApp.
-      </p>
-      <p className="quiet">
-        Use dados fictícios. Ao preparar um pagamento de teste, os dados de
-        entrega são enviados ao servidor isolado da homologação.
-      </p>
-
-      <section aria-label="Revisão da mensagem">
-        <h3>Revise a mensagem</h3>
+      {!paymentLocked && <section className="checkout-whatsapp" aria-label="Revisão da mensagem">
+        <h3>Pedido pelo WhatsApp</h3>
         <pre
           className="checkout-preview"
           data-testid="checkout-preview"
@@ -202,24 +193,23 @@ export default function Checkout({ items, onBack }: CheckoutProps) {
           {message}
         </pre>
         <p className="quiet">
-          O WhatsApp abrirá sem destinatário. Nenhum pedido é enviado à Loukos
-          por Pizza neste protótipo.
+          Na apresentação, o WhatsApp abre com o resumo e sem destinatário.
         </p>
-      </section>
+      </section>}
 
       <div className="checkout-actions">
         <button className="btn secondary" type="button" onClick={onBack}>
           Voltar ao carrinho
         </button>
-        <button
+        {!paymentLocked && <button
           className="btn secondary"
           type="button"
           onClick={copyMessage}
           disabled={!items.length}
         >
           Copiar mensagem
-        </button>
-        <button
+        </button>}
+        {!paymentLocked && <button
           className="btn primary"
           type="submit"
           form="loukos-checkout-details"
@@ -227,7 +217,7 @@ export default function Checkout({ items, onBack }: CheckoutProps) {
           disabled={!items.length}
         >
           Abrir WhatsApp
-        </button>
+        </button>}
       </div>
       <p role="status" className="quiet">
         {feedback}

@@ -67,13 +67,13 @@ function body(req: IncomingMessage, limit = 32768): Promise<unknown> {
 }
 function security(res: ServerResponse, config: Config) {
   const sdk = config.enabled
-    ? " https://sdk.mercadopago.com https://http2.mlstatic.com"
+    ? " https://sdk.mercadopago.com https://http2.mlstatic.com https://www.mercadopago.com/v2/security.js"
     : "";
   const connect = config.enabled
-    ? " https://api.mercadopago.com https://api.mercadolibre.com https://events.mercadopago.com https://www.mercadopago.com.br"
+    ? " https://api.mercadopago.com https://api.mercadolibre.com https://events.mercadopago.com https://www.mercadopago.com https://www.mercadopago.com.br https://http2.mlstatic.com https://secure-fields.mercadopago.com https://api-static.mercadopago.com"
     : "";
   const frame = config.enabled
-    ? "https://www.mercadopago.com https://www.mercadopago.com.br https://secure-fields.mercadopago.com"
+    ? "https://www.mercadopago.com https://www.mercadopago.com.br https://secure-fields.mercadopago.com https://api-static.mercadopago.com"
     : "'none'";
   res.setHeader(
     "Content-Security-Policy",

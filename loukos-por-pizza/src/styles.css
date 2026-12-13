@@ -200,6 +200,20 @@ legend {font-weight:800;padding:0;margin-bottom:.65rem}
   .hero-actions svg {width:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.checkout-legend {font-size:1.08rem;font-weight:800;padding:0}
+.checkout-locked {padding:.8rem 1rem;border:1px solid var(--line);border-radius:.65rem;line-height:1.5}
+.checkout-whatsapp {border-top:1px solid var(--line);padding-top:1rem;margin-top:1.1rem}
+.checkout-whatsapp h3 {margin-top:0}
+.online-payment fieldset {display:grid;gap:.55rem;min-width:0;border:0;padding:.75rem 0}
+.online-payment fieldset legend {font-weight:700}
+.online-payment fieldset input {width:100%;min-height:44px;padding:.65rem;border:1px solid var(--line);border-radius:.5rem;font:inherit;background:white;color:var(--ink)}
+.online-payment fieldset [id$="SecureField_container"] {min-height:44px;min-width:0}
+.online-payment fieldset label:has(input) {display:grid;gap:.3rem}
+@media(max-width:480px) {
+  .checkout-actions {display:grid;grid-template-columns:1fr}
+  .checkout-actions .btn {width:100%;justify-content:center}
+}
 .cart-item-title > strong:last-child,.dialog-actions .btn strong {flex-shrink:0;white-space:nowrap}
 
 /* Isolated sandbox payment UI; the catalog and WhatsApp remain independent. */

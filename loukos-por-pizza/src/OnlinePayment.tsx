@@ -474,9 +474,10 @@ export default function OnlinePayment({
     },
     [order, configuration.enabled, submissionAttempted, receiveOrder],
   );
-  const gatewayFailure = useCallback(() => {
+  const gatewayFailure = useCallback((message?: string) => {
     setFeedback(
-      "O formulário de pagamento não pôde ser carregado. Continue pelo WhatsApp ou consulte o atendimento.",
+      message ??
+        "O formulário do Mercado Pago encontrou um erro. Confira os campos e consulte a situação do pedido antes de tentar novamente.",
     );
   }, []);
 
