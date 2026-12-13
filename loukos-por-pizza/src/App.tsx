@@ -127,7 +127,7 @@ function Cart({ items, onEdit, onQuantity, onRemove, onClose, onCheckout }: {
     })}
     <div className="cart-total"><span>Total dos produtos</span><strong>{money(cartSubtotal(items))}</strong></div>
     <p className="quiet">Condições de entrega a confirmar pelo atendimento.</p>
-    <div className="dialog-actions"><button className="btn secondary" onClick={onClose}>Continuar comprando</button><button className="btn primary" data-testid="checkout-open" onClick={onCheckout}>Finalizar pelo WhatsApp <ArrowRight size={17} /></button></div>
+    <div className="dialog-actions"><button className="btn secondary" onClick={onClose}>Continuar comprando</button><button className="btn primary" data-testid="checkout-open" onClick={onCheckout}>Continuar para o checkout <ArrowRight size={17} /></button></div>
   </div>;
 }
 
@@ -167,11 +167,11 @@ export default function App() {
       <section className="hero" aria-labelledby="hero-title">
         <picture className="hero-picture"><source media="(max-width: 620px)" srcSet={asset("hero-mobile.webp")} /><img src={asset('hero.webp')} width="1520" height="1013" alt="Fotografia ilustrativa de pizza de calabresa com cebola roxa" fetchPriority="high" /></picture>
         <div className="shell hero-content"><p className="location"><MapPin size={15} /> BOM CONSELHO, PE</p><h1 id="hero-title">A queridinha<br /> <em>da cidade.</em></h1>
-          <p className="hero-copy">Escolha seus sabores favoritos, monte seu pedido e revise a mensagem para o WhatsApp.</p>
+          <p className="hero-copy">Escolha seus sabores, monte a pizza do seu jeito e confira o total antes de finalizar.</p>
           <div className="hero-actions"><a className="btn primary" href="#cardapio">Ver cardápio <ArrowDown size={18} /></a><button className="btn hero-secondary" data-testid="builder-open" onClick={() => setPanel({ type: 'builder' })}>Fazer meu pedido <ArrowRight size={18} /></button></div>
         </div>
       </section>
-      <div className="service-strip"><div className="shell service-inner"><span><Pizza size={20} /> Pizza do seu jeito</span><span><ShoppingBag size={20} /> Pedido organizado para WhatsApp</span><span><MapPin size={20} /> Consulte as condições de entrega</span></div></div>
+      <div className="service-strip"><div className="shell service-inner"><span><Pizza size={20} /> Pizza do seu jeito</span><span><ShoppingBag size={20} /> Monte e revise seu pedido</span><span><MapPin size={20} /> Bom Conselho, PE</span></div></div>
       <section id="cardapio" className="menu-section shell"><div className="section-heading"><div><p className="section-label">LOUKOS POR PIZZA</p><h2>Nosso cardápio</h2></div>
         <label className="search"><Search size={19} /><span className="sr-only">Buscar no cardápio</span><input data-testid="menu-search" type="search" placeholder="Buscar no cardápio" value={query} onChange={e => setQuery(e.target.value)} /></label>
       </div><p className="demo-note">Cardápio em demonstração. Fotos ilustrativas, sabores, tamanhos e preços sujeitos à confirmação.</p>
@@ -187,8 +187,8 @@ export default function App() {
           </div></article>;
       })}</div> : <p role="status" className="empty-menu">Nenhum produto encontrado. Tente outro sabor ou categoria.</p>}
       </section>
-      <section className="how"><div className="shell"><h2>Como pedir</h2><ol><li><span>01</span><div><strong>Escolha seus produtos</strong><p>Monte uma pizza ou escolha uma bebida.</p></div></li><li><span>02</span><div><strong>Revise seu pedido</strong><p>Confira os itens, quantidades e total.</p></div></li><li><span>03</span><div><strong>Prepare a mensagem</strong><p>Revise e compartilhe pelo WhatsApp.</p></div></li></ol></div></section>
-      <section id="contato" className="contact shell"><div><p className="section-label">BOM CONSELHO, PE</p><h2>Onde encontrar</h2><p>{shop.address}<br />{shop.city} · {shop.postcode}</p><a className="btn secondary" href={shop.map} target="_blank" rel="noreferrer"><MapPin size={18} /> Ver localização <ArrowUpRight size={17} /></a></div><div className="contact-links"><a href={`tel:+${shop.phone}`}><Phone size={20} /><div><small>Telefone divulgado</small><strong>{shop.phoneDisplay}</strong></div><ArrowUpRight size={19} /></a><a href={shop.instagram} target="_blank" rel="noreferrer"><Instagram size={21} /><div><small>Instagram oficial</small><strong>@loukosporpizza</strong></div><ArrowUpRight size={19} /></a><p>Entrega grátis divulgada no perfil. Condições a confirmar pelo atendimento.</p></div></section>
+      <section className="how"><div className="shell"><h2>Como pedir</h2><ol><li><span>01</span><div><strong>Escolha seus produtos</strong><p>Monte uma pizza ou escolha uma bebida.</p></div></li><li><span>02</span><div><strong>Revise seu pedido</strong><p>Confira os itens, quantidades e total.</p></div></li><li><span>03</span><div><strong>Finalize o pedido</strong><p>Preencha os dados de entrega e veja as opções no checkout.</p></div></li></ol></div></section>
+      <section id="contato" className="contact shell"><div><p className="section-label">BOM CONSELHO, PE</p><h2>Onde encontrar</h2><p>{shop.address}<br />{shop.city} · {shop.postcode}</p><a className="btn secondary" href={shop.map} target="_blank" rel="noreferrer"><MapPin size={18} /> Ver localização <ArrowUpRight size={17} /></a></div><div className="contact-links"><a href={`tel:+${shop.phone}`}><Phone size={20} /><div><small>Telefone divulgado</small><strong>{shop.phoneDisplay}</strong></div><ArrowUpRight size={19} /></a><a href={shop.instagram} target="_blank" rel="noreferrer"><Instagram size={21} /><div><small>Instagram oficial</small><strong>@loukosporpizza</strong></div><ArrowUpRight size={19} /></a><p>{shop.deliveryNote}</p></div></section>
     </main>
     <footer className="site-footer"><div className="shell footer-inner"><Brand /><span>{shop.address} · {shop.city}</span><div><a href={`tel:+${shop.phone}`}>{shop.phoneDisplay}</a><a href={shop.instagram} target="_blank" rel="noreferrer">Instagram</a></div><small>Protótipo comercial · WEBFORGE</small></div></footer>
     {count > 0 && <div className="mobile-cart"><button className="btn primary" type="button" onClick={openCart}><ShoppingBag size={18} /><span>{count} {count === 1 ? 'item' : 'itens'} · {money(cartSubtotal(items))}</span><strong>Ver pedido</strong></button></div>}

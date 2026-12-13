@@ -100,13 +100,11 @@ export function makeGateway(config: Config): Gateway {
       const type = allowed.get(input.formData.payment_method_id);
       if (
         input.method === "pix"
-          ? input.formData.payment_method_id !== "pix" ||
-            type !== "bank_transfer"
+          // Sandbox can create Pix even when discovery omits it.
+          ? input.formData.payment_method_id !== "pix"
           : type !== "credit_card"
       )
         throw new Error("METHOD_NOT_ALLOWED");
-      if (input.method === "card" && !input.deviceId)
-        throw new Error("DEVICE_ID_REQUIRED");
       const f = input.formData;
       return payments.create({
         body: {

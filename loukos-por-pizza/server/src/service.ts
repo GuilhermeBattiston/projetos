@@ -455,20 +455,25 @@ export class PaymentService {
     if (!this.config.enabled)
       throw new ApiError(503, "payments_disabled", "Notificações desativadas.");
     const paymentId = query.get("data.id") ?? "";
+    const rejectSignature = (reason: string): never => {
+      this.store.audit(reason, "webhook");
+      throw new ApiError(401, "invalid_signature", "Notificação inválida.");
+    };
+    if (!/^\d{1,30}$/.test(paymentId))
+      rejectSignature("webhook_invalid_query_id");
     if (
-      !/^\d{1,30}$/.test(paymentId) ||
       !requestId ||
       requestId.length > 200 ||
       !/^[-a-zA-Z0-9]+$/.test(requestId)
     )
-      throw new ApiError(401, "invalid_signature", "Notificação inválida.");
-    const parts = signature.split(",");
+      rejectSignature("webhook_invalid_request_id");
+    const parts = signature.split(",").map((part) => part.trim());
     if (parts.length !== 2)
-      throw new ApiError(401, "invalid_signature", "Notificação inválida.");
+      rejectSignature("webhook_invalid_signature_format");
     const ts = parts.find((p) => p.startsWith("ts="))?.slice(3) ?? "",
       v1 = parts.find((p) => p.startsWith("v1="))?.slice(3) ?? "";
     if (!/^\d{10,13}$/.test(ts) || !/^[a-f0-9]{64}$/.test(v1))
-      throw new ApiError(401, "invalid_signature", "Notificação inválida.");
+      rejectSignature("webhook_invalid_signature_format");
     const timestamp = Number(ts) * (ts.length === 10 ? 1000 : 1);
     if (Math.abs(Date.now() - timestamp) > 300_000)
       throw new ApiError(401, "stale_signature", "Notificação expirada.");
@@ -476,7 +481,7 @@ export class PaymentService {
       .update(`id:${paymentId};request-id:${requestId};ts:${ts};`)
       .digest();
     if (!timingSafeEqual(expected, Buffer.from(v1, "hex")))
-      throw new ApiError(401, "invalid_signature", "Notificação inválida.");
+      rejectSignature("webhook_signature_mismatch");
     if (
       !body ||
       typeof body !== "object" ||

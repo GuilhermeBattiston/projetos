@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "node --experimental-strip-types --env-file-if-exists=.env src/main.ts",
+    "commands": "node --experimental-strip-types --env-file-if-exists=.env src/commands.ts",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
     "backup": "node --experimental-strip-types src/backup.ts"
