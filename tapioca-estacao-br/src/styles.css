@@ -10,6 +10,9 @@
   --gold: #ffb515;
   --soft: #1f1b12;
   --display: Impact, "Arial Narrow", Arial, sans-serif;
+  --editorial: Georgia, "Times New Roman", serif;
+  --warm-panel: #1c1914;
+  --warm-line: #464032;
 }
 * {
   box-sizing: border-box;
@@ -1602,4 +1605,103 @@ dialog::backdrop {
   font-size: 10px;
   line-height: 1.4;
   font-weight: 500;
+}
+
+/* Vitrine escura e cardápio corrido, com o amarelo reservado às ações. */
+.hero {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  padding-block: clamp(26px, 4.5vw, 65px);
+}
+.hero-copy { grid-column: 2; grid-row: 1; }
+.hero h1 {
+  font-family: var(--editorial);
+  font-size: clamp(3rem, 5.6vw, 6rem);
+  line-height: .98;
+  font-weight: 700;
+  letter-spacing: -.06em;
+  max-width: 10ch;
+}
+.hero h1 em { display: block; font-style: italic; font-weight: 400; }
+.hero-note { gap: 9px; }
+.hero-visual {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: minmax(0, auto) auto;
+  margin: 0;
+  border: 1px solid var(--warm-line);
+  border-radius: 4px;
+  aspect-ratio: auto;
+}
+.hero-visual > img,.hero-visual > .image-placeholder { height: auto; aspect-ratio: 1.32; }
+.hero-caption {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  background: var(--warm-panel);
+  border: 0;
+  letter-spacing: 0;
+  font-size: .85rem;
+}
+.hero-caption small { margin: 0; align-self: center; }
+.values-strip { background: transparent; border-color: var(--warm-line); }
+.category-tabs button {
+  background: transparent;
+  border-color: var(--warm-line);
+  border-bottom-color: var(--category);
+}
+.category-tabs button:not([aria-pressed="true"]):hover { background: var(--warm-panel); }
+.category-heading h3 { font-family: var(--editorial); font-size: clamp(1.45rem, 3vw, 2rem); }
+.product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; }
+.product-card {
+  display: grid;
+  grid-template-columns: minmax(0, 144px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--warm-line);
+  border-radius: 0;
+  background: transparent;
+  min-width: 0;
+}
+.product-photo { border-radius: 4px; aspect-ratio: 1; }
+.product-number { top: 5px; left: 5px; padding: 2px 5px; }
+.product-info { padding: 0; min-width: 0; align-self: stretch; }
+.product-info h3 { font-size: clamp(1rem, 1.65vw, 1.28rem); overflow-wrap: anywhere; }
+.product-info p { margin-bottom: 8px; line-height: 1.42; }
+.product-bottom { flex-direction: row; align-items: center; flex-wrap: wrap; }
+.product-bottom strong,.order-grand-total strong { font-variant-numeric: tabular-nums; }
+.product-bottom strong { font-size: 1.15rem; }
+.product-bottom .add-button { width: auto; }
+.cart-heading,.cart-footer { border-color: var(--warm-line); }
+.cart-group h3 { font-family: var(--editorial); letter-spacing: normal; }
+.order-grand-total { border-top-color: var(--gold); }
+.cart-content .field input:focus,.cart-content .field textarea:focus { border-color: var(--gold); }
+.site-footer { border-top-color: var(--warm-line); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero-copy,.hero-visual { grid-column: 1; grid-row: auto; }
+  .hero h1 { font-size: clamp(2.8rem, 12vw, 4.2rem); max-width: none; }
+  .hero-visual > img,.hero-visual > .image-placeholder { aspect-ratio: 1.65; }
+  .product-grid { grid-template-columns: 1fr; }
+  .product-card { grid-template-columns: minmax(0, 112px) minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .product-card { grid-template-columns: minmax(0, 88px) minmax(0, 1fr); }
+  .hero-buttons .button { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .category-tabs button,.add-button,.button { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+  .notice { animation: notice-in 160ms ease-out both; }
+  @keyframes notice-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }

@@ -22,16 +22,14 @@ export function Hero({ onOrder }) {
         <div className="hero-copy">
           <span className="eyebrow">
             <span className="little-line" />
-            SABOR E TRADIÇÃO
+            GARANHUNS, PE
           </span>
           <h1>
-            Faça uma parada
-            <br />
-            <em>cheia de sabor.</em>
+            Tapioca <em>feita na hora.</em>
           </h1>
           <p>
-            A verdadeira tapioca feita na hora. Escolha entre os sabores do
-            nosso cardápio e monte seu pedido do seu jeito.
+            Escolha entre tapiocas, mistos quentes, sobremesas e bebidas e
+            monte seu pedido pelo WhatsApp.
           </p>
           <div className="hero-buttons">
             <a className="button primary" href="#cardapio">
@@ -44,20 +42,17 @@ export function Hero({ onOrder }) {
           <div className="hero-note">
             <Clock size={22} />
             <span>
-              Feita na hora, pra você!
-              <small>
-                Entrega em toda Garanhuns por {currency(business.deliveryFee)}.
-              </small>
+              Entrega em toda Garanhuns por {currency(business.deliveryFee)}.
             </span>
           </div>
         </div>
-        <div className="hero-visual">
+        <figure className="hero-visual">
           <ProductImage product={hero} eager />
-          <div className="hero-caption">
-            <span>CHARQUE COM MUSSARELA</span>
+          <figcaption className="hero-caption">
+            <span>Charque com mussarela</span>
             <small>Imagem ilustrativa do sabor</small>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
       </section>
       <div className="values-strip">
         <div className="section-shell">

@@ -14,13 +14,14 @@ export function ProductImage({ product, eager = false }) {
       }
       sizes={
         eager
-          ? "(max-width: 760px) calc(100vw - 32px), 45vw"
-          : "(max-width: 374px) calc(100vw - 40px), (max-width: 700px) calc((100vw - 52px)/2), (max-width: 1000px) 45vw, 360px"
+          ? "(max-width: 760px) calc(100vw - 32px), (max-width: 1300px) 52vw, 650px"
+          : "(max-width: 760px) 112px, 144px"
       }
       alt={product.alt}
       width="640"
       height="640"
       loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       decoding="async"
       onError={() => setFailed(true)}
     />
