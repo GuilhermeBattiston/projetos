@@ -228,7 +228,7 @@ try {
   );
   await page.keyboard.press("Escape");
   const widths = [];
-  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1440, 1920]) {
     console.log("Viewport", width);
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => window.scrollTo(0, 0));
