@@ -250,8 +250,23 @@ export function makeHttp(service: PaymentService) {
         ),
         root = await realpath(config.staticRoot).catch(() => config.staticRoot);
       const actual = await realpath(target).catch(() => null);
-      if (!actual || !actual.startsWith(root + path.sep))
+      if (!actual || !actual.startsWith(root + path.sep)) {
+        if (header(req, "accept").includes("text/html")) {
+          const fallback = await realpath(path.join(root, "404.html")).catch(() => null);
+          if (fallback?.startsWith(root + path.sep)) {
+            const page = await readFile(fallback).catch(() => null);
+            if (page) {
+              res.writeHead(404, {
+                "Content-Type": "text/html; charset=utf-8",
+                "Cache-Control": "no-store",
+              });
+              res.end(req.method === "HEAD" ? undefined : page);
+              return;
+            }
+          }
+        }
         throw new ApiError(404, "not_found", "Recurso não encontrado.");
+      }
       const types: Record<string, string> = {
         ".html": "text/html; charset=utf-8",
         ".js": "text/javascript; charset=utf-8",
